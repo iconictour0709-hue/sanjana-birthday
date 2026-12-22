@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Princess Sanjana Kumari 👑</title>
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, and Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose-gold: #d4a373;
+      --rose-deep: #b56576;
+      --blush: #fde2e4;
+      --blush-soft: #fff5f6;
+      --cream: #fff9f5;
+      --gold: #e6c27a;
+      --text-dark: #4a2c36;
+      --text-muted: #7d5a64;
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(212, 163, 115, 0.42);
+      --shadow: 0 18px 45px rgba(181, 101, 118, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(253, 226, 228, 0.92), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(230, 194, 122, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(250, 209, 220, 0.68), transparent 50%),
+        var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #ambient-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambient-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 100; }
+
+    main { position: relative; z-index: 2; }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+
+    /* 1. Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    .crown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+      margin-bottom: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 7.2vw, 5.4rem);
+      color: var(--rose-deep);
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(181, 101, 118, 0.25);
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 700;
+      background: linear-gradient(120deg, #b56576, #d4a373, #b56576);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 18px;
+    }
+
+    .hero-text {
+      max-width: 640px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 34px;
+    }
+
+    .btn-royal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c97b8a, #d4a373);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(181, 101, 118, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-royal:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(181, 101, 118, 0.45);
+    }
+
+    /* 2. Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(75px, 145px));
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+    .time-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .time-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1;
+    }
+    .time-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* 3. Interactive Cake */
+    .cake-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 50px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .cake-stage {
+      position: relative;
+      width: 240px;
+      height: 190px;
+      margin: 20px auto 26px;
+      cursor: pointer;
+    }
+    .cake-plate {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 230px;
+      height: 18px;
+      background: linear-gradient(90deg, #e6c27a, #fff3da, #e6c27a);
+      border-radius: 50%;
+      box-shadow: 0 8px 18px rgba(181, 101, 118, 0.25);
+    }
+    .cake-tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 14px 14px 8px 8px;
+      box-shadow: inset 0 -6px 0 rgba(181, 101, 118, 0.14);
+    }
+    .tier-bottom {
+      bottom: 20px;
+      width: 190px;
+      height: 62px;
+      background: linear-gradient(180deg, #f8c6d0, #f2a7b8);
+    }
+    .tier-top {
+      bottom: 78px;
+      width: 136px;
+      height: 50px;
+      background: linear-gradient(180deg, #fff0f3, #fad2db);
+    }
+    .icing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: #fff;
+      border-radius: 14px 14px 10px 10px;
+      opacity: 0.92;
+    }
+    .candles {
+      position: absolute;
+      bottom: 126px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+    .candle {
+      position: relative;
+      width: 10px;
+      height: 36px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #d4a373 5px, #d4a373 10px);
+    }
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 19px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff8c4 0%, #ffb703 55%, #fb8500 100%);
+      box-shadow: 0 0 14px #ffb703, 0 0 28px rgba(255, 183, 3, 0.65);
+      animation: flicker 0.16s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .flame.out { opacity: 0; transform: translateX(-50%) scale(0.1); }
+    @keyframes flicker {
+      from { transform: translateX(-50%) rotate(-3deg) scale(1); }
+      to { transform: translateX(-50%) rotate(3deg) scale(1.06); }
+    }
+    .cake-status {
+      font-weight: 500;
+      color: var(--rose-deep);
+      min-height: 28px;
+      margin-bottom: 16px;
+    }
+
+    .cake-stage.is-cut .tier-top { transform: translateX(-58%) rotate(-2deg); }
+    .cake-stage.is-cut .tier-bottom { transform: translateX(-54%); }
+    .cake-stage .tier-top, .cake-stage .tier-bottom {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Lock Overlays */
+    .lockable-section { position: relative; }
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      border-radius: 30px;
+      background: rgba(255, 245, 246, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .lock-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lock-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 14px rgba(181, 101, 118, 0.3));
+    }
+    .lock-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 8px;
+    }
+    .lock-text {
+      color: var(--text-dark);
+      font-size: 0.98rem;
+      max-width: 460px;
+      line-height: 1.65;
+    }
+
+    .test-unlock-wrap { text-align: center; margin-top: 26px; }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--rose-deep);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+    .btn-ghost:hover {
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(181, 101, 118, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .gallery-reveal-wrap {
+      position: relative;
+      min-height: 260px;
+      border-radius: 30px;
+      padding: 12px;
+    }
+    .gallery-reveal-wrap.is-revealed .polaroid-card {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    /* 4. Love Letter */
+    .envelope-wrap { max-width: 680px; margin: 0 auto; text-align: center; }
+    .seal-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 34px 48px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    .seal-btn:hover { transform: translateY(-4px); }
+    .wax-seal {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d87a8c, #9e3f52);
+      color: #fff3da;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: 0 10px 24px rgba(158, 63, 82, 0.4);
+    }
+    .letter-paper {
+      display: none;
+      margin-top: 24px;
+      background: #fffdfb;
+      border: 1px solid rgba(212, 163, 115, 0.48);
+      border-radius: 24px;
+      padding: 42px 36px;
+      text-align: left;
+      box-shadow: 0 22px 50px rgba(181, 101, 118, 0.2);
+      animation: fadeUp 0.65s ease;
+    }
+    .letter-paper.open { display: block; }
+    .letter-paper h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--rose-deep);
+      margin-bottom: 16px;
+    }
+    .letter-paper p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      line-height: 1.75;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 5. Polaroid Gallery */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .polaroid-card {
+      background: #fff;
+      padding: 14px 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(74, 44, 54, 0.14);
+      transform: rotate(var(--rot, 0deg));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 42px rgba(181, 101, 118, 0.26);
+      z-index: 4;
+    }
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 6px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fde2e4, #fff5f6);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .upload-fallback {
+      text-align: center;
+      padding: 18px;
+      color: var(--rose-deep);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .upload-fallback.show { display: flex; }
+    .upload-fallback .fname {
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      color: var(--text-dark);
+      word-break: break-all;
+    }
+    .photo-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .add-photo-bar {
+      margin-top: 38px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+    .add-photo-bar input[type="text"] {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: var(--text-dark);
+      font-family: 'Poppins', sans-serif;
+      min-width: 240px;
+      outline: none;
+    }
+
+    /* 6. Floating Music Player */
+    .music-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 250, 252, 0.92);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 35px rgba(181, 101, 118, 0.25);
+      backdrop-filter: blur(14px);
+      max-width: calc(100vw - 40px);
+    }
+    .disc-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #c97b8a, #d4a373);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .disc-btn.spinning { animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .music-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 110px;
+      max-width: 175px;
+    }
+    .music-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .music-status { font-size: 0.68rem; color: var(--text-muted); }
+    .player-mini-btn {
+      border: 1px solid var(--glass-border);
+      background: #fff;
+      color: var(--rose-deep);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px 105px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 560px) {
+      .countdown-grid { grid-template-columns: repeat(2, 125px); }
+      .letter-paper { padding: 28px 20px; }
+      .music-info { max-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="crown-badge">👑 3 January • Royal Birthday</div>
+      <h1 class="hero-script">Happy Birthday</h1>
+      <h2 class="hero-name">Princess Sanjana Kumari</h2>
+      <p class="hero-text">
+        To the sweetest soul and the brightest smile in my world—may this birthday bring you endless joy, gentle dreams, and every happiness your heart deserves.
+      </p>
+      <button class="btn-royal" id="hero-celebrate-btn">✨ Start Celebration</button>
+    </section>
+
+    <!-- 2. Countdown Section -->
+    <section id="countdown-section">
+      <h2 class="section-title">Counting Down to Your Day</h2>
+      <p class="section-subtitle">Every second brings us closer to celebrating Princess Sanjana Kumari on January 3, 2027 (IST).</p>
+      <div class="countdown-grid">
+        <div class="time-card"><div class="time-num" id="cd-days">00</div><div class="time-label">Days</div></div>
+        <div class="time-card"><div class="time-num" id="cd-hours">00</div><div class="time-label">Hours</div></div>
+        <div class="time-card"><div class="time-num" id="cd-mins">00</div><div class="time-label">Minutes</div></div>
+        <div class="time-card"><div class="time-num" id="cd-secs">00</div><div class="time-label">Seconds</div></div>
+      </div>
+      <div class="test-unlock-wrap">
+        <button class="btn-ghost" id="preview-unlock-btn">🔓 Preview Unlock (Test)</button>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Cake Section -->
+    <section id="cake-section">
+      <h2 class="section-title">Make a Wish & Cut the Cake</h2>
+      <p class="section-subtitle">Close your eyes, make your sweetest birthday wish, blow the candles, and cut the cake to unlock your photo memories.</p>
+      <div class="cake-card lockable-section">
+        <div class="lock-overlay" id="cake-lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <h3 class="lock-title">Birthday Surprise Locked</h3>
+          <p class="lock-text">यह सरप्राइज़ 3 जनवरी 2027 को रात 12:00 बजे अनलॉक होगा!</p>
+        </div>
+        <div class="cake-stage" id="cake-stage" title="Tap to interact with cake">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="cake-tier tier-top"><div class="icing"></div></div>
+          <div class="cake-tier tier-bottom"><div class="icing"></div></div>
+          <div class="cake-plate"></div>
+        </div>
+        <div class="cake-status" id="cake-status">Tap the cake to blow out the candles 🕯️</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <button class="btn-royal" id="cake-btn">🎂 Blow Candles</button>
+          <button class="btn-royal" id="cut-cake-btn" style="display:none; background: linear-gradient(135deg, #d4a373, #b56576);">🔪 Cut the Cake 🎂</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Love Letter Section -->
+    <section id="letter-section">
+      <h2 class="section-title">A Letter For My Princess</h2>
+      <p class="section-subtitle">Break the royal wax seal to read a message written just for you.</p>
+      <div class="envelope-wrap">
+        <button class="seal-btn" id="open-letter-btn">
+          <span class="wax-seal">💌</span>
+          <span style="color: var(--rose-deep); font-weight: 500;">Tap to Open Royal Letter</span>
+        </button>
+        <article class="letter-paper" id="letter-paper">
+          <h3>My Dearest Princess Sanjana Kumari,</h3>
+          <p>
+            Happy Birthday! On this special 3rd of January, I just want to remind you how truly precious you are. Your kindness, your laughter, and the grace you carry every single day make the world so much brighter.
+          </p>
+          <p>
+            Unki tareef mein kahein kya, alfaaz hi nahi hain—every moment with you feels like a favorite memory waiting to be framed forever.
+          </p>
+          <p>
+            May this new year of your life be filled with good health, success in everything you dream of, peaceful smiles, and countless reasons to celebrate. Always keep shining, my princess.
+          </p>
+          <p style="text-align:right; font-weight:600; color:var(--rose-deep); margin-top:20px;">
+            Forever yours with lots of love,<br />❤️
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Polaroid Gallery Section -->
+    <section id="gallery-section">
+      <h2 class="section-title">Polaroid Memory Gallery</h2>
+      <p class="section-subtitle">
+        10 precious moments of Princess Sanjana Kumari. Tap any Polaroid frame to upload a photo directly from your device, or add more memories below.
+      </p>
+      <div class="gallery-reveal-wrap lockable-section" id="gallery-reveal-wrap">
+        <div class="lock-overlay" id="gallery-lock-overlay">
+          <div class="lock-icon">🔐</div>
+          <h3 class="lock-title" id="gallery-lock-title">Memories Locked</h3>
+          <p class="lock-text" id="gallery-lock-text">यह सरप्राइज़ 3 जनवरी 2027 को रात 12:00 बजे अनलॉक होगा!</p>
+        </div>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+        <div class="add-photo-bar">
+          <input type="text" id="photo-caption" placeholder="Write a sweet caption..." />
+          <label class="btn-royal" style="padding: 11px 24px; font-size: 0.9rem;">
+            ➕ Add Extra Photo
+            <input type="file" id="photo-upload" accept="image/*" hidden />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Made with ❤️ for <strong>Princess Sanjana Kumari</strong> • Happy Birthday (3 January)
+    </footer>
+  </main>
+
+  <!-- 6. Floating Music Player -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+  <div class="music-player">
+    <button class="disc-btn" id="music-toggle-btn" title="Play / Pause">🎵</button>
+    <div class="music-info">
+      <div class="music-title" id="music-title">Unki Tareef Mein Kahein Kya</div>
+      <div class="music-status" id="music-status">Tap to play song</div>
+    </div>
+    <label class="player-mini-btn" title="Choose MP3 from device">
+      Choose Song
+      <input type="file" id="song-upload" accept="audio/*" hidden />
+    </label>
+    <button class="player-mini-btn" id="mute-btn" title="Mute / Unmute">🔊</button>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const musicTitleEl = document.getElementById('music-title');
+    const musicStatusEl = document.getElementById('music-status');
+    const muteBtn = document.getElementById('mute-btn');
+    const songUpload = document.getElementById('song-upload');
+
+    let isPlaying = false;
+    let usingFallbackMelody = false;
+    let audioCtx = null;
+    let melodyTimer = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playChime(freq = 523.25, duration = 0.55) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function startFallbackMelody() {
+      if (melodyTimer) return;
+      usingFallbackMelody = true;
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+      let idx = 0;
+      melodyTimer = setInterval(() => {
+        if (!isPlaying || bgMusic.muted) return;
+        playChime(notes[idx % notes.length], 0.9);
+        idx++;
+      }, 650);
+    }
+
+    function stopFallbackMelody() {
+      if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
+      usingFallbackMelody = false;
+    }
+
+    function updateMusicUI() {
+      musicToggleBtn.classList.toggle('spinning', isPlaying);
+      musicToggleBtn.textContent = isPlaying ? '⏸' : '🎵';
+      musicStatusEl.textContent = isPlaying
+        ? (usingFallbackMelody ? 'Playing dreamy melody' : 'Playing on loop')
+        : 'Paused • Tap to play';
+    }
+
+    async function tryPlayMusic() {
+      try {
+        await bgMusic.play();
+        stopFallbackMelody();
+        isPlaying = true;
+        updateMusicUI();
+      } catch (err) {
+        isPlaying = true;
+        startFallbackMelody();
+        updateMusicUI();
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        bgMusic.pause();
+        stopFallbackMelody();
+        isPlaying = false;
+        updateMusicUI();
+      } else {
+        tryPlayMusic();
+      }
+    });
+
+    muteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      bgMusic.muted = !bgMusic.muted;
+      muteBtn.textContent = bgMusic.muted ? '🔇' : '🔊';
+    });
+
+    songUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      stopFallbackMelody();
+      bgMusic.src = URL.createObjectURL(file);
+      musicTitleEl.textContent = file.name.replace(/\.[^/.]+$/, '');
+      tryPlayMusic();
+    });
+
+    document.addEventListener('click', function firstUnlock() {
+      if (!isPlaying) tryPlayMusic();
+      document.removeEventListener('click', firstUnlock);
+    }, { once: true });
+
+    const TARGET_TIME = new Date('2027-01-03T00:00:00+05:30').getTime();
+    let isPreviewUnlocked = false;
+    let isBirthdayReached = Date.now() >= TARGET_TIME;
+    let isCakeCut = false;
+
+    const previewUnlockBtn = document.getElementById('preview-unlock-btn');
+    const cakeLockOverlay = document.getElementById('cake-lock-overlay');
+    const galleryLockOverlay = document.getElementById('gallery-lock-overlay');
+    const galleryLockTitle = document.getElementById('gallery-lock-title');
+    const galleryLockText = document.getElementById('gallery-lock-text');
+    const galleryRevealWrap = document.getElementById('gallery-reveal-wrap');
+
+    function updateLockStates() {
+      const unlocked = isBirthdayReached || isPreviewUnlocked;
+      if (cakeLockOverlay) cakeLockOverlay.classList.toggle('hidden', unlocked);
+      if (galleryLockOverlay && galleryLockTitle && galleryLockText && galleryRevealWrap) {
+        if (!unlocked) {
+          galleryLockOverlay.classList.remove('hidden');
+          galleryLockTitle.textContent = 'Memories Locked';
+          galleryLockText.textContent = 'यह सरप्राइज़ 3 जनवरी 2027 को रात 12:00 बजे अनलॉक होगा!';
+          galleryRevealWrap.classList.remove('is-revealed');
+        } else if (!isCakeCut) {
+          galleryLockOverlay.classList.remove('hidden');
+          galleryLockTitle.textContent = 'Almost There, Princess! 👑';
+          galleryLockText.textContent = 'सारी यादें और फोटो देखने के लिए पहले केक कट करें! 🎂✨';
+          galleryRevealWrap.classList.remove('is-revealed');
+        } else {
+          galleryLockOverlay.classList.add('hidden');
+          galleryRevealWrap.classList.add('is-revealed');
+        }
+      }
+      if (previewUnlockBtn) {
+        previewUnlockBtn.textContent = isPreviewUnlocked ? '🔒 Lock Again (Test)' : '🔓 Preview Unlock (Test)';
+      }
+    }
+
+    if (previewUnlockBtn) {
+      previewUnlockBtn.addEventListener('click', () => {
+        isPreviewUnlocked = !isPreviewUnlocked;
+        if (!isPreviewUnlocked && !isBirthdayReached) {
+          isCakeCut = false;
+          if (cakeStage) cakeStage.classList.remove('is-cut');
+          if (cutCakeBtn) cutCakeBtn.style.display = 'none';
+          candlesLit = true;
+          flames.forEach(f => f.classList.remove('out'));
+          if (cakeBtn) cakeBtn.textContent = '🎂 Blow Candles';
+          if (cakeStatus) cakeStatus.textContent = 'Tap the cake to blow out the candles 🕯️';
+        } else {
+          launchConfetti(80);
+          playChime(659.25, 0.6);
+        }
+        updateLockStates();
+      });
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, TARGET_TIME - now);
+      if (diff === 0 && !isBirthdayReached) {
+        isBirthdayReached = true;
+        updateLockStates();
+        launchConfetti(140);
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    const ambCanvas = document.getElementById('ambient-canvas');
+    const ambCtx = ambCanvas.getContext('2d');
+    const confCanvas = document.getElementById('confetti-canvas');
+    const confCtx = confCanvas.getContext('2d');
+    let petals = [];
+    let confetti = [];
+
+    function resizeCanvases() {
+      ambCanvas.width = confCanvas.width = window.innerWidth;
+      ambCanvas.height = confCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    function createPetals() {
+      petals = Array.from({ length: 28 }, () => ({
+        x: Math.random() * ambCanvas.width,
+        y: Math.random() * ambCanvas.height,
+        r: 4 + Math.random() * 6,
+        vx: -0.4 + Math.random() * 0.8,
+        vy: 0.4 + Math.random() * 0.9,
+        alpha: 0.25 + Math.random() * 0.35
+      }));
+    }
+
+    function launchConfetti(count = 100) {
+      const colors = ['#d4a373', '#b56576', '#f8c6d0', '#e6c27a', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+          y: window.innerHeight * 0.38,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -6 - Math.random() * 9,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 12
+        });
+      }
+    }
+
+    function animate() {
+      ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+      petals.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.y > ambCanvas.height + 20) { p.y = -15; p.x = Math.random() * ambCanvas.width; }
+        ambCtx.beginPath();
+        ambCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ambCtx.fillStyle = `rgba(212, 163, 115, ${p.alpha})`;
+        ambCtx.fill();
+      });
+
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confetti = confetti.filter(c => c.y < confCanvas.height + 40);
+      confetti.forEach(c => {
+        c.vy += 0.28; c.x += c.vx; c.y += c.vy; c.rot += c.vr;
+        confCtx.save();
+        confCtx.translate(c.x, c.y);
+        confCtx.rotate(c.rot * Math.PI / 180);
+        confCtx.fillStyle = c.color;
+        confCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+        confCtx.restore();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    const flames = Array.from(document.querySelectorAll('.flame'));
+    const cakeBtn = document.getElementById('cake-btn');
+    const cutCakeBtn = document.getElementById('cut-cake-btn');
+    const cakeStage = document.getElementById('cake-stage');
+    const cakeStatus = document.getElementById('cake-status');
+    let candlesLit = true;
+
+    function toggleCandles() {
+      if (!(isBirthdayReached || isPreviewUnlocked)) return;
+      candlesLit = !candlesLit;
+      flames.forEach(f => f.classList.toggle('out', !candlesLit));
+      if (!candlesLit) {
+        cakeStatus.textContent = '✨ Candles blown! Now cut the cake to unlock your memories!';
+        cakeBtn.textContent = '🕯️ Relight Candles';
+        if (cutCakeBtn) cutCakeBtn.style.display = 'inline-flex';
+        launchConfetti(100);
+        playChime(783.99, 0.7);
+      } else {
+        cakeStatus.textContent = 'Tap the cake to blow out the candles 🕯️';
+        cakeBtn.textContent = '🎂 Blow Candles';
+      }
+    }
+
+    function performCakeCut() {
+      if (!(isBirthdayReached || isPreviewUnlocked)) return;
+      if (candlesLit) {
+        candlesLit = false;
+        flames.forEach(f => f.classList.add('out'));
+        if (cakeBtn) cakeBtn.textContent = '🕯️ Relight Candles';
+      }
+      isCakeCut = true;
+      if (cakeStage) cakeStage.classList.add('is-cut');
+      if (cutCakeBtn) cutCakeBtn.style.display = 'none';
+      if (cakeStatus) cakeStatus.textContent = '🎉 Happy Birthday Princess Sanjana! Your Polaroid gallery is now unlocked! 💖';
+      launchConfetti(160);
+      playChime(880.0, 0.85);
+      updateLockStates();
+      setTimeout(() => {
+        const gal = document.getElementById('gallery-section');
+        if (gal) gal.scrollIntoView({ behavior: 'smooth' });
+      }, 900);
+    }
+
+    if (cakeBtn) cakeBtn.addEventListener('click', toggleCandles);
+    if (cutCakeBtn) cutCakeBtn.addEventListener('click', performCakeCut);
+    if (cakeStage) {
+      cakeStage.addEventListener('click', () => {
+        if (candlesLit) toggleCandles();
+        else if (!isCakeCut) performCakeCut();
+      });
+    }
+
+    document.getElementById('hero-celebrate-btn').addEventListener('click', () => {
+      launchConfetti(120);
+      tryPlayMusic();
+      document.getElementById('countdown-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('open-letter-btn').addEventListener('click', () => {
+      document.getElementById('letter-paper').classList.toggle('open');
+      playChime(659.25, 0.6);
+      launchConfetti(50);
+    });
+
+    const galleryPhotos = [
+      { src: '170d786954b34dc484aedb5d5a4275d7_3.jpg', caption: 'Grace in Green Saree 💚' },
+      { src: '20241124_071522513_iOS_3.jpg', caption: 'Birthday Sparkle & Balloons 🎉' },
+      { src: '20250420_055330408_iOS_3.jpg', caption: 'Yellow-Black Saree Elegance ✨' },
+      { src: '20250420_055334299_iOS_2.jpg', caption: 'Sweetest Smile Ever 💖' },
+      { src: '20251231_074713000_iOS_2.jpg', caption: 'Timeless Beauty in Black 🖤' },
+      { src: '20251231_074718000_iOS 1_2.jpg', caption: 'Sunshine & Soft Smiles ☀️' },
+      { src: '20260103_141746741_iOS_2.jpg', caption: 'Rose Cake & Princess Glow 🌹' },
+      { src: '20260720_060619281_iOS_3.jpg', caption: 'Grace at Patna Junction 💕' },
+      { src: '20260720_060621885_iOS_2.jpg', caption: 'Blessed & Peaceful Prayers 🙏' },
+      { src: '1704295537377_2.jpg', caption: 'Birthday Girl Princess 👑' }
+    ];
+
+    function renderGallery() {
+      const grid = document.getElementById('polaroid-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      galleryPhotos.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        const rot = ((idx % 2 === 0 ? -1 : 1) * (1 + (idx % 3) * 0.8)).toFixed(1);
+        card.style.setProperty('--rot', `${rot}deg`);
+
+        const frame = document.createElement('div');
+        frame.className = 'photo-frame';
+
+        const imgEl = document.createElement('img');
+        imgEl.src = item.src;
+        imgEl.alt = item.caption;
+
+        const fallback = document.createElement('div');
+        fallback.className = 'upload-fallback';
+        fallback.innerHTML = `<span style="font-size:1.6rem;">📷</span><span>Tap to add photo</span><span class="fname">${item.src}</span>`;
+
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.hidden = true;
+
+        imgEl.onerror = () => {
+          imgEl.style.display = 'none';
+          fallback.classList.add('show');
+        };
+        imgEl.onload = () => {
+          imgEl.style.display = 'block';
+          fallback.classList.remove('show');
+        };
+
+        frame.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            item.src = ev.target.result;
+            imgEl.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        frame.appendChild(imgEl);
+        frame.appendChild(fallback);
+        frame.appendChild(fileInput);
+
+        const cap = document.createElement('div');
+        cap.className = 'photo-caption';
+        cap.textContent = item.caption;
+
+        card.appendChild(frame);
+        card.appendChild(cap);
+        grid.appendChild(card);
+      });
+    }
+
+    const photoUploadInput = document.getElementById('photo-upload');
+    if (photoUploadInput) {
+      photoUploadInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const captionInput = document.getElementById('photo-caption');
+        const customCaption = (captionInput && captionInput.value.trim()) || 'Sweet Memory 💖';
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          galleryPhotos.push({ src: ev.target.result, caption: customCaption });
+          if (captionInput) captionInput.value = '';
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.addEventListener('load', () => {
+      createPetals();
+      animate();
+      renderGallery();
+      updateLockStates();
+    });
+  </script>
+</body>
+</html>
